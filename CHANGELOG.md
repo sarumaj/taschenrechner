@@ -4,10 +4,15 @@ All notable changes to this project are documented in this file. The release bot
 writes each version's section from the commits (Conventional Commits) and the hand-written
 Unreleased section.
 
+## 0.0.13 - 2026-11-30
+
+### Dependencies
+
+- update module fyne.io/fyne/v2 to v2.8.3
+
 ## 0.0.12 - 2026-11-09
 
 ### Dependencies
 
 - update module golang.org/x/net to v0.62.0 [SECURITY]
 - update module fyne.io/fyne/v2 to v2.8.2
-
