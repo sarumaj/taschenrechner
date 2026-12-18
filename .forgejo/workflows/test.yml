@@ -31,10 +31,17 @@ jobs:
     # bundled.go is what go generate writes from icons/ and fonts/ with the fyne
     # command of go.mod (go tool fyne); on Renovate's branches the regenerate bot
     # (bots/regenerate, set up in HomeLab) commits it.
+    # Such a check runs in dawid/ci-actions' regenerate-wait: when it fails on Renovate's
+    # commit and the bot makes those files on that branch (.forgejo/regenerate.yml), the
+    # step passes and the commit's pending status regenerate-wait keeps Renovate from
+    # merging it until the bot's commit comes. Anywhere else it fails as the check did.
     - name: Check the bundled resources
-      run: |
-        go generate ./pkg/ui
-        git diff --exit-code pkg/ui/bundled.go || { echo "::error::Run go generate ./pkg/ui and commit pkg/ui/bundled.go"; exit 1; }
+      uses: https://git.ciepiela.org/dawid/ci-actions/regenerate-wait@main
+      with:
+        paths: pkg/ui/bundled.go
+        run: |
+          go generate ./pkg/ui
+          git diff --exit-code pkg/ui/bundled.go || { echo "::error::Run go generate ./pkg/ui and commit pkg/ui/bundled.go"; exit 1; }
     # As JSON with the coverage, for the report below, which also prints the failed
     # tests' output.
     - name: Run tests
