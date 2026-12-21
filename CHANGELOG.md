@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The release bot
 writes each version's section from the commits (Conventional Commits) and the hand-written
 Unreleased section.
 
+## 0.0.15 - 2026-12-21
+
+### Dependencies
+
+- update module fyne.io/fyne/v2 to v2.8.5
+
 ## 0.0.14 - 2026-12-14
 
 ### Dependencies
