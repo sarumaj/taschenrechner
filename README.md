@@ -148,3 +148,7 @@ Analyze this project and answer following questions:
 6. Documentation
    1. How to document a function? A custom type?
    2. How to publish code documentation?
+
+## License
+
+Licensed under the MIT License ([LICENSE](LICENSE)).
